@@ -1082,7 +1082,7 @@ function ArticleRead(props) {
           return (
             <sup key={i} id={"fnref-" + k} className="fnmark" style={{ fontSize: 11, lineHeight: 0 }}>
               <a href={"#fn-" + k} aria-label={"Footnote " + t.num} aria-describedby={"fn-" + k}
-                onMouseEnter={(isPhone || !previews) ? undefined : (e) => enterFn(e, k)}
+                onMouseEnter={isPhone ? undefined : (e) => enterFn(e, k)}
                 onMouseLeave={isPhone ? undefined : scheduleFnLeave}
                 onClick={(e) => { e.preventDefault(); if (isPhone) enterFn({ currentTarget: e.currentTarget }, k); else jumpToFn(k); }}
                 style={{ color: "var(--data)", textDecoration: "none", fontWeight: 600, fontFamily: "var(--mono)" }}>{t.num}</a>
@@ -1141,7 +1141,7 @@ function ArticleRead(props) {
       const popProps = {
         tabIndex: 0, role: "button", "aria-haspopup": "dialog",
         "aria-expanded": popOpen ? "true" : "false", "aria-label": gAria,
-        onMouseEnter: (isPhone || !previews) ? undefined : (e) => enterGround(e, ownedTok),
+        onMouseEnter: isPhone ? undefined : (e) => enterGround(e, ownedTok),
         onMouseLeave: isPhone ? undefined : scheduleGroundLeave,
         onKeyDown: (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -1173,7 +1173,7 @@ function ArticleRead(props) {
       tabIndex: 0, role: "button", "aria-haspopup": "dialog",
       "aria-expanded": hover && hover.claim.id === t.id ? "true" : "false",
       "aria-label": claimAria(claim),
-      onMouseEnter: (isPhone || !previews) ? undefined : (e) => enterClaim(e, claim),
+      onMouseEnter: isPhone ? undefined : (e) => enterClaim(e, claim),
       onMouseLeave: isPhone ? undefined : scheduleLeave,
       onKeyDown: (e) => {
         if (e.key === "Enter" || e.key === " ") {
